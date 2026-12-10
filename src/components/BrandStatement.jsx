@@ -1,9 +1,10 @@
-import React from 'react';
+import StoreImage from './StoreImage';
+import React, { memo } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDownRight, Compass, ShieldCheck, Droplets, Sparkles } from 'lucide-react';
 import { craftsmanshipPillars } from '../data/denimData';
 
-export default function BrandStatement() {
+function BrandStatement() {
   const stats = [
     { label: 'WATER SAVED', value: '-84%', icon: Droplets, desc: 'via closed-loop ozone finishing' },
     { label: 'LOOM DENSITY', value: '14.5oz', icon: Sparkles, desc: 'pure vintage shuttle loom weave' },
@@ -76,9 +77,11 @@ export default function BrandStatement() {
             className="lg:col-span-7 relative"
           >
             <div className="relative aspect-[4/5] sm:aspect-[16/11] overflow-hidden border border-white/10 group">
-              <img
+              <StoreImage sizes="(min-width: 768px) 55vw, 100vw"
                 src="/images/brand-editorial.jpg"
                 alt="FORME Denim Brand Editorial"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover object-center filter brightness-90 group-hover:scale-105 transition-transform duration-700 ease-out"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
@@ -188,3 +191,5 @@ export default function BrandStatement() {
     </section>
   );
 }
+
+export default memo(BrandStatement);

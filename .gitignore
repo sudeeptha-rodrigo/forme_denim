@@ -33,6 +33,9 @@ build/
 # Vercel deployment folder
 .vercel/
 
+# Supabase local scratch snippets
+supabase/snippets/
+
 # IDE and Editor directories
 .vscode/
 .idea/

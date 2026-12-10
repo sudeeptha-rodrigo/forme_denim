@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import StoreImage from './StoreImage';
+import React, { useState, memo } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown, ArrowRight, Sparkles } from 'lucide-react';
 
-export default function Hero({ onExploreClick }) {
+function Hero({ onExploreClick }) {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
   const heroImages = [
@@ -26,14 +27,17 @@ export default function Hero({ onExploreClick }) {
       {/* Background Photography with smooth transition & subtle zoom */}
       <motion.div
         key={currentImage.src}
-        initial={{ scale: 1.08, opacity: 0.4 }}
+        initial={{ scale: 1.035, opacity: activeImageIndex ? 0.6 : 1 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
         className="absolute inset-0 w-full h-full"
       >
-        <img
+        <StoreImage sizes="100vw"
           src={currentImage.src}
           alt="FORME Denim Campaign Editorial"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
           className="w-full h-full object-cover object-center filter brightness-[0.78] contrast-[1.08]"
         />
         {/* Editorial Vignette & Gradient Overlays */}
@@ -70,7 +74,7 @@ export default function Hero({ onExploreClick }) {
         {/* Massive Editorial Headline */}
         <div className="overflow-hidden mb-4 sm:mb-6">
           <motion.h1
-            initial={{ y: 90, opacity: 0 }}
+            initial={false}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
             className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-[0.14em] font-light uppercase text-white leading-[0.95]"
@@ -78,7 +82,7 @@ export default function Hero({ onExploreClick }) {
             DENIM.
           </motion.h1>
           <motion.h1
-            initial={{ y: 90, opacity: 0 }}
+            initial={false}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.45 }}
             className="font-editorial italic font-normal text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-[0.06em] text-denim-200 leading-[0.95] mt-1"
@@ -91,7 +95,7 @@ export default function Hero({ onExploreClick }) {
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.65 }}
+          transition={{ duration: 0.8, delay: 0.1 }}
           className="font-sans text-base sm:text-lg md:text-xl font-light tracking-[0.18em] uppercase text-white/80 max-w-xl mx-auto mb-10 sm:mb-12"
         >
           Everyday essentials. Extraordinary attitude.
@@ -101,7 +105,7 @@ export default function Hero({ onExploreClick }) {
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
+          transition={{ duration: 0.8, delay: 0.15 }}
           className="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6"
         >
           {/* Primary CTA */}
@@ -170,3 +174,5 @@ export default function Hero({ onExploreClick }) {
     </section>
   );
 }
+
+export default memo(Hero);

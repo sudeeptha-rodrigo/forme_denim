@@ -1,0 +1,125 @@
+{
+  "/images/brand-editorial.jpg": {
+    "width": 1600,
+    "height": 2395,
+    "widths": [
+      160,
+      480,
+      768,
+      1200,
+      1600
+    ]
+  },
+  "/images/collection-relaxed-fit.jpg": {
+    "width": 1200,
+    "height": 801,
+    "widths": [
+      160,
+      480,
+      768,
+      1200
+    ]
+  },
+  "/images/collection-straight-fit.jpg": {
+    "width": 1200,
+    "height": 1800,
+    "widths": [
+      160,
+      480,
+      768,
+      1200
+    ]
+  },
+  "/images/collection-wide-leg.jpg": {
+    "width": 1200,
+    "height": 1200,
+    "widths": [
+      160,
+      480,
+      768,
+      1200
+    ]
+  },
+  "/images/craft-details.jpg": {
+    "width": 1200,
+    "height": 1805,
+    "widths": [
+      160,
+      480,
+      768,
+      1200
+    ]
+  },
+  "/images/fabric-texture.jpg": {
+    "width": 1200,
+    "height": 800,
+    "widths": [
+      160,
+      480,
+      768,
+      1200
+    ]
+  },
+  "/images/hero-campaign-alt.jpg": {
+    "width": 2000,
+    "height": 3000,
+    "widths": [
+      160,
+      480,
+      768,
+      1200,
+      2000
+    ]
+  },
+  "/images/hero-campaign.jpg": {
+    "width": 2000,
+    "height": 3000,
+    "widths": [
+      160,
+      480,
+      768,
+      1200,
+      2000
+    ]
+  },
+  "/images/product-1.jpg": {
+    "width": 1000,
+    "height": 1333,
+    "widths": [
+      160,
+      480,
+      768,
+      1000
+    ]
+  },
+  "/images/product-2.jpg": {
+    "width": 1000,
+    "height": 1500,
+    "widths": [
+      160,
+      480,
+      768,
+      1000
+    ]
+  },
+  "/images/product-3.jpg": {
+    "width": 1000,
+    "height": 1500,
+    "widths": [
+      160,
+      480,
+      768,
+      1000
+    ]
+  },
+  "/images/product-4.jpg": {
+    "width": 1000,
+    "height": 1413,
+    "widths": [
+      160,
+      480,
+      768,
+      1000
+    ]
+  }
+}

@@ -1,9 +1,10 @@
-import React from 'react';
+import StoreImage from './StoreImage';
+import React, { memo } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { collections } from '../data/denimData';
 
-export default function ShopByCollection({ onSelectCollection }) {
+function ShopByCollection({ onSelectCollection }) {
   return (
     <section id="collections" className="py-24 sm:py-32 bg-[#0c0d0f] text-ivory relative border-b border-white/5">
       
@@ -45,9 +46,11 @@ export default function ShopByCollection({ onSelectCollection }) {
           >
             {/* Background Image with Zoom on Hover */}
             <div className="absolute inset-0 w-full h-full overflow-hidden">
-              <img
+              <StoreImage sizes="(min-width: 1280px) 680px, (min-width: 1024px) 58vw, 100vw"
                 src={collections[0].image}
                 alt={collections[0].title}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover object-top filter brightness-90 group-hover:scale-105 group-hover:brightness-95 transition-all duration-700 ease-out"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-90 group-hover:opacity-85 transition-opacity" />
@@ -101,9 +104,11 @@ export default function ShopByCollection({ onSelectCollection }) {
               onClick={() => onSelectCollection?.('straight-fit')}
             >
               <div className="absolute inset-0 w-full h-full overflow-hidden">
-                <img
+                <StoreImage sizes="(min-width: 1280px) 480px, (min-width: 1024px) 42vw, 100vw"
                   src={collections[1].image}
                   alt={collections[1].title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-center filter brightness-90 group-hover:scale-105 group-hover:brightness-95 transition-all duration-700 ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent opacity-90 group-hover:opacity-85 transition-opacity" />
@@ -144,9 +149,11 @@ export default function ShopByCollection({ onSelectCollection }) {
               onClick={() => onSelectCollection?.('relaxed-fit')}
             >
               <div className="absolute inset-0 w-full h-full overflow-hidden">
-                <img
+                <StoreImage sizes="(min-width: 1280px) 480px, (min-width: 1024px) 42vw, 100vw"
                   src={collections[2].image}
                   alt={collections[2].title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-center filter brightness-90 group-hover:scale-105 group-hover:brightness-95 transition-all duration-700 ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent opacity-90 group-hover:opacity-85 transition-opacity" />
@@ -183,3 +190,5 @@ export default function ShopByCollection({ onSelectCollection }) {
     </section>
   );
 }
+
+export default memo(ShopByCollection);

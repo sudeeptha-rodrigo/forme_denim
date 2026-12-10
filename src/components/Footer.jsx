@@ -1,17 +1,14 @@
 import React, { useState } from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 export default function Footer() {
   const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
+  const [showSignupNotice, setShowSignupNotice] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (email.trim()) {
-      setSubscribed(true);
-      setTimeout(() => {
-        setEmail('');
-      }, 3000);
+      setShowSignupNotice(true);
     }
   };
 
@@ -38,7 +35,7 @@ export default function Footer() {
               </p>
             </div>
 
-            <div className="text-xs font-mono text-white/40 tracking-wider">
+            <div className="text-xs font-mono text-white/55 tracking-wider">
               <span>DESIGNED IN TOKYO & PARIS</span>
               <span className="mx-2">•</span>
               <span>EST. 2026</span>
@@ -58,30 +55,26 @@ export default function Footer() {
                 Receive private notices for small-batch shuttle loom allocations, archive releases, and editorial essays.
               </p>
 
-              {subscribed ? (
-                <div className="flex items-center space-x-2 text-denim-300 text-xs font-mono tracking-wider py-3 px-4 bg-denim-950/60 border border-denim-500/30">
-                  <Check className="w-4 h-4 text-denim-300" />
-                  <span>YOU ARE ADDED TO THE PRIVÉ REGISTER. WELCOME.</span>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="ENTER YOUR EMAIL FOR ARCHIVE ACCESS"
-                    required
-                    className="flex-1 bg-black/50 border border-white/20 px-4 py-3.5 text-xs font-mono text-white placeholder-white/40 focus:outline-none focus:border-white transition-colors"
-                  />
-                  <button
-                    type="submit"
-                    className="px-6 py-3.5 bg-white text-charcoal-dark font-sans text-xs font-semibold tracking-[0.25em] uppercase hover:bg-ivory transition-colors flex items-center justify-center space-x-2"
-                  >
-                    <span>JOIN</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </form>
-              )}
+              <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="ENTER YOUR EMAIL FOR ARCHIVE ACCESS"
+                  required
+                  className="flex-1 bg-black/50 border border-white/20 px-4 py-3.5 text-xs font-mono text-white placeholder-white/40 focus:outline-none focus:border-white transition-colors"
+                />
+                <button
+                  type="submit"
+                  className="px-6 py-3.5 bg-white text-charcoal-dark font-sans text-xs font-semibold tracking-[0.25em] uppercase hover:bg-ivory transition-colors flex items-center justify-center space-x-2"
+                >
+                  <span>JOIN</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </form>
+              <div role="status">
+                {showSignupNotice && <p className="mt-3 text-xs text-denim-200">Newsletter signup is currently unavailable.</p>}
+              </div>
             </div>
           </div>
 
@@ -92,7 +85,7 @@ export default function Footer() {
           
           {/* Col 1 */}
           <div>
-            <h4 className="font-mono text-[10px] tracking-[0.25em] uppercase text-white/40 mb-4">
+            <h4 className="font-mono text-[10px] tracking-[0.25em] uppercase text-white/55 mb-4">
               COLLECTIONS
             </h4>
             <ul className="space-y-3 font-sans font-light text-white/70">
@@ -106,7 +99,7 @@ export default function Footer() {
 
           {/* Col 2 */}
           <div>
-            <h4 className="font-mono text-[10px] tracking-[0.25em] uppercase text-white/40 mb-4">
+            <h4 className="font-mono text-[10px] tracking-[0.25em] uppercase text-white/55 mb-4">
               ATELIER CRAFT
             </h4>
             <ul className="space-y-3 font-sans font-light text-white/70">
@@ -119,7 +112,7 @@ export default function Footer() {
 
           {/* Col 3 */}
           <div>
-            <h4 className="font-mono text-[10px] tracking-[0.25em] uppercase text-white/40 mb-4">
+            <h4 className="font-mono text-[10px] tracking-[0.25em] uppercase text-white/55 mb-4">
               CLIENT SERVICES
             </h4>
             <ul className="space-y-3 font-sans font-light text-white/70">
@@ -132,7 +125,7 @@ export default function Footer() {
 
           {/* Col 4 */}
           <div>
-            <h4 className="font-mono text-[10px] tracking-[0.25em] uppercase text-white/40 mb-4">
+            <h4 className="font-mono text-[10px] tracking-[0.25em] uppercase text-white/55 mb-4">
               SOCIAL & DISPATCH
             </h4>
             <ul className="space-y-3 font-sans font-light text-white/70">
@@ -146,7 +139,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar: Copyright, Currency, Legal */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between text-[11px] font-mono text-white/40 space-y-4 md:space-y-0">
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between text-[11px] font-mono text-white/55 space-y-4 md:space-y-0">
           <div>
             © 2026 FORME DENIM. ALL RIGHTS RESERVED. INITIAL PROTOTYPE.
           </div>

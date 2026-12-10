@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import StoreImage from './StoreImage';
+import React, { useState, memo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Layers, Disc, Scissors, ShieldAlert } from 'lucide-react';
+import { Layers, Disc, Scissors } from 'lucide-react';
 
-export default function DenimAnatomy() {
+function DenimAnatomy() {
   const [activeSpot, setActiveSpot] = useState(0);
 
   const hotspots = [
@@ -100,7 +101,7 @@ export default function DenimAnatomy() {
                     {spot.description}
                   </p>
 
-                  <div className="pt-2 flex items-center justify-between text-[10px] font-mono text-white/40 tracking-wider">
+                  <div className="pt-2 flex items-center justify-between text-[10px] font-mono text-white/55 tracking-wider">
                     <span>BENCHMARK</span>
                     <span className="text-white/80">{spot.stat}</span>
                   </div>
@@ -121,9 +122,11 @@ export default function DenimAnatomy() {
                   transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                   className="w-full h-full relative"
                 >
-                  <img
+                  <StoreImage sizes="(min-width: 1024px) 58vw, 100vw"
                     src={current.image}
                     alt={current.title}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-center filter brightness-95"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
@@ -146,3 +149,5 @@ export default function DenimAnatomy() {
     </section>
   );
 }
+
+export default memo(DenimAnatomy);

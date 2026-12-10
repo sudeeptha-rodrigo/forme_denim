@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, memo } from 'react';
 import { Search, ShoppingBag, Menu, X, ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-export default function Navbar({ onOpenSearch, onOpenBag, bagCount = 0 }) {
+function Navbar({ onOpenSearch, onOpenBag, bagCount = 0 }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeLink, setActiveLink] = useState('Home');
@@ -101,7 +101,7 @@ export default function Navbar({ onOpenSearch, onOpenBag, bagCount = 0 }) {
             >
               <ShoppingBag className="w-5 h-5 transition-transform duration-200 group-hover:scale-110 stroke-[1.5]" />
               {bagCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-white text-charcoal-dark font-mono text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center animate-bounce">
+                <span className="absolute -top-1 -right-1 bg-white text-charcoal-dark font-mono text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center motion-safe:animate-bounce">
                   {bagCount}
                 </span>
               )}
@@ -165,3 +165,5 @@ export default function Navbar({ onOpenSearch, onOpenBag, bagCount = 0 }) {
     </>
   );
 }
+
+export default memo(Navbar);
